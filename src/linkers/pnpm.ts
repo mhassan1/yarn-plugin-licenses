@@ -49,7 +49,7 @@ export const getFs = (): XFS => xfs
 const _getLocalPath = (project: Project, locator: Locator): PortablePath | null => {
   const parsedRange = structUtils.tryParseRange(locator.reference)
   if (!parsedRange?.params?.locator) return null
-  const parentLocator = structUtils.parseLocator(parsedRange.params.locator)
+  const parentLocator = structUtils.parseLocator(parsedRange.params.locator as string)
   const parentWorkspace = project.tryWorkspaceByLocator(parentLocator)
   if (parentWorkspace) {
     return ppath.join(parentWorkspace.cwd, parsedRange.selector as PortablePath)
